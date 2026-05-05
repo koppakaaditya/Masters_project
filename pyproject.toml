@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "stock-forecaster"
+version = "7.0.0"
+description = "CNN-BiLSTM v7 Ensemble vs Transformer Benchmarks for Stock Return Forecasting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aditya" }]
+keywords = [
+    "stock forecasting", "time series", "deep learning",
+    "quantitative finance", "transformers", "monte carlo"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core ML
+    "tensorflow>=2.15,<3.0",
+    "keras>=2.15",
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.12",
+
+    # Time-series & stats
+    "statsmodels>=0.14",
+    "arch>=6.3",             # GARCH
+    "prophet>=1.1",
+
+    # Data
+    "pyarrow>=15.0",
+    "fastparquet>=2024.2",
+    "yfinance>=0.2",
+
+    # Viz
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+
+    # Notebook
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+    "nbformat>=5.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "black>=24.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+gpu = [
+    "tensorflow[and-cuda]>=2.15",
+]
+
+[project.urls]
+Repository = "https://github.com/yourusername/stock-forecasting-v7"
+Issues     = "https://github.com/yourusername/stock-forecasting-v7/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=stock_forecaster --cov-report=term-missing"
